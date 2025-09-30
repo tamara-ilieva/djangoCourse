@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои објави</title>
+</head>
+<body>
+    <h1>Сите објави</h1>
+    <ul>
+        {% for post in lista %}
+            <li>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+                <small>{{ post.created_at }}</small>
+            </li>
+        {% empty %}
+            <li>Нема објави.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
