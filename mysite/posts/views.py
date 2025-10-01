@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 
 from .forms import PostForm
-from .models import Post
+from .models import Post, Comment
 
 
 def home(request):
@@ -60,3 +60,10 @@ def delete_post(request, id):
     return render(request,
                   'posts/delete_post.html',
                   {'post': post})
+
+
+def list_comments(request):
+    comments = Comment.objects.all()
+    return render(request,
+                  "posts/list_comments.html",
+                  {"comments": comments})

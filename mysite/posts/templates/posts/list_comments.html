@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+  <h2>Сите коментари </h2>
+  <ul>
+    {% for comment in comments %}
+      <li>
+          <h3> {{ comment.author }} </h3>
+        <p>{{ comment.text }}</p>
+      </li>
+    {% empty %}
+      <li>Нема коментари.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
