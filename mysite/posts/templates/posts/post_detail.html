@@ -1,15 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ post.title }}</title>
-</head>
-<body>
-    <h1>{{ post.title }}</h1>
-    <p>{{ post.content }}</p>
-    <small>Објавено на: {{ post.created_at }}</small>
+{% extends 'posts/base.html' %}
 
-    <hr>
-    <a href="{% url 'post_list' %}">⬅ Назад кон сите објави</a>
-</body>
-</html>
+{% block content %}
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+    <small>Објавено на: {{ post.created_at|date:"d M Y" }}</small>
+    <a href="{% url 'edit_post' post.id %}">✏ Уреди објава</a>
+    <a href="{% url 'delete_post' post.id %}">🗑 Избриши</a>
+{% endblock %}

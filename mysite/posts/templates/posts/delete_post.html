@@ -1,0 +1,13 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<h1>Избриши објава</h1>
+<p>Дали сте сигурни дека сакате да ја избришете: "{{ post.title }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, избриши</button>
+    <a href="{% url 'post_detail' post.id %}">Откажи</a>
+</form>
+
+{% endblock %}

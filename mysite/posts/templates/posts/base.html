@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мој блог</title>
+</head>
+<body>
+    <header>
+        <h1>Мој блог</h1>
+        <nav>
+            <a href="{% url 'post_list' %}">Почетна</a>
+            <br/>
+            <a href="{% url 'create_post' %}">➕ Нова објава</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}
+        <!-- Овде оди содржината од другите templates -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>2025 Мој блог</p>
+    </footer>
+</body>
+</html>
